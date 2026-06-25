@@ -1,89 +1,424 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome to Firebase Hosting</title>
-
-    <!-- update the version number as needed -->
-    <script defer src="/__/firebase/12.15.0/firebase-app-compat.js"></script>
-    <!-- include only the Firebase features as you need -->
-    <script defer src="/__/firebase/12.15.0/firebase-auth-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-database-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-firestore-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-functions-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-messaging-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-storage-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-analytics-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-remote-config-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-performance-compat.js"></script>
-    <!-- 
-      initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
-
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
-      }
-    </style>
-  </head>
-  <body>
-    <div id="message">
-      <h2>Welcome</h2>
-      <h1>Firebase Hosting Setup Complete</h1>
-      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
-      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
-    </div>
-    <p id="load">Firebase SDK Loading&hellip;</p>
-
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const loadEl = document.querySelector('#load');
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-        // // The Firebase SDK is initialized and available here!
-        //
-        // firebase.auth().onAuthStateChanged(user => { });
-        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
-        // firebase.firestore().doc('/foo/bar').get().then(() => { });
-        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
-        // firebase.messaging().requestPermission().then(() => { });
-        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
-        // firebase.analytics(); // call to activate
-        // firebase.analytics().logEvent('tutorial_completed');
-        // firebase.performance(); // call to activate
-        //
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-
-        try {
-          let app = firebase.app();
-          let features = [
-            'auth', 
-            'database', 
-            'firestore',
-            'functions',
-            'messaging', 
-            'storage', 
-            'analytics', 
-            'remoteConfig',
-            'performance',
-          ].filter(feature => typeof app[feature] === 'function');
-          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบรับสมัครนักกีฬาเทควันโด กรุงเทพมหานคร</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f1f8e9;
+            font-family: 'Sarabun', sans-serif;
+            position: relative;
+            min-height: 100vh;
         }
-      });
+        /* ปรับแต่งลายน้ำเบื้องหลังด้วยรูปช้างน้อยเกมส์ 1.jpg */
+        .watermark-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85vw; /* ขนาดความกว้างบนหน้าจอมือถือ */
+            height: 85vw;
+            max-width: 480px; /* ขนาดความกว้างสูงสุดบนจอคอม/iPad */
+            max-height: 480px;
+            background-image: url('1.jpg'); /* แก้ไขเป็นชื่อไฟล์ภาพจริงของคุณ */
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.12; /* ปรับให้เข้มขึ้นเล็กน้อยเพื่อให้ทะลุผ่านฟอร์มใสๆ ขึ้นมาเห็นชัดขึ้น */
+            z-index: -1; /* ซ่อนไว้หลังตัวหนังสือและฟอร์ม */
+            pointer-events: none; /* เพื่อไม่ให้เมาส์ไปกดโดนรูป */
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="p-3 sm:p-6 md:p-8">
+
+    <!-- ลายน้ำช้างน้อยเกมส์ลอยอยู่ด้านหลังสุด -->
+    <div class="watermark-bg"></div>
+
+    <!-- ปรับพื้นหลังฟอร์มตรงนี้ให้ใสโปร่งแสง (bg-white/80) และเบลอหลัง (backdrop-blur-md) ตามภาพ image_6f76de.png -->
+    <div class="max-w-3xl mx-auto bg-white/80 backdrop-blur-md rounded-2xl shadow-xl border border-[#00744B]/20 overflow-hidden">
+        
+        <div class="bg-[#00744B] p-6 text-white text-center">
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold mb-2">ระบบรับสมัครนักกีฬาเทควันโด</h1>
+            <p class="text-sm sm:text-base opacity-90">กรุงเทพมหานคร • กรอกข้อมูลเพื่อลงทะเบียนแข่งขัน</p>
+        </div>
+
+        <form id="regForm" class="p-5 sm:p-8 space-y-6">
+            
+            <div class="space-y-4">
+                <h2 class="text-lg font-bold text-[#00744B] border-b-2 border-[#00744B] pb-1">🥋 ส่วนที่ 1: ข้อมูลนักกีฬา</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">คำนำหน้า <span class="text-red-500">*</span></label>
+                        <select id="prefix" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
+                            <option value="">-- เลือก --</option>
+                            <option value="นาย">นาย</option>
+                            <option value="นาง">นาง</option>
+                            <option value="นางสาว">นางสาว</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">ชื่อ - นามสกุล <span class="text-red-500">*</span></label>
+                        <input type="text" id="fullName" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" placeholder="ไม่ต้องระบุคำนำหน้าซ้ำในช่องนี้" required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">วันเดือนปีเกิด <span class="text-red-500">*</span></label>
+                        <input type="date" id="dob" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">กำลังศึกษาอยู่ระดับชั้น <span class="text-red-500">*</span></label>
+                        <select id="education" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
+                            <option value="">-- เลือก --</option>
+                            <option value="ประถมศึกษา">ประถมศึกษา</option>
+                            <option value="มัธยมศึกษาตอนต้น">มัธยมศึกษาตอนต้น</option>
+                            <option value="มัธยมศึกษาตอนปลาย / อาชีวศึกษา">มัธยมศึกษาตอนปลาย / อาชีวศึกษา</option>
+                            <option value="อุดมศึกษา">อุดมศึกษา</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">กลุ่มเขต <span class="text-red-500">*</span></label>
+                        <select id="districtGroup" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
+                            <option value="">-- เลือกกลุ่มเขต --</option>
+                            <option value="กรุงเทพกลาง">กลุ่มกรุงเทพกลาง</option>
+                            <option value="กรุงเทพใต้">กลุ่มกรุงเทพใต้</option>
+                            <option value="กรุงเทพเหนือ">กลุ่มกรุงเทพเหนือ</option>
+                            <option value="กรุงเทพตะวันออก">กลุ่มกรุงเทพตะวันออก</option>
+                            <option value="กรุงธนเหนือ">กลุ่มกรุงธนเหนือ</option>
+                            <option value="กรุงธนใต้">กลุ่มกรุงธนใต้</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">เขต <span class="text-red-500">*</span></label>
+                        <select id="countylSelect" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required disabled>
+                            <option value="">-- กรุณาเลือกกลุ่มเขตก่อน --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">โรงเรียน <span class="text-red-500">*</span></label>
+                        <select id="school" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required disabled>
+                            <option value="">-- กรุณาเลือกเขตก่อน --</option>
+                        </select>
+                    </div>
+                </div>
+                
+
+                <!-- ปรับกล่องนี้ให้ออกใสๆ เขียวอ่อนจางๆ โชว์ลายน้ำทะลุผ่านด้านล่างเช่นกัน -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#f1f8e9]/40 p-4 rounded-xl border border-gray-200 backdrop-blur-xs">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">ประเภทการแข่งขัน <span class="text-red-500">*</span></label>
+                        <select id="compType" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
+                            <option value="">-- เลือกประเภทการแข่ง --</option>
+                            <option value="ประเภท 1 (ต่อสู้ - Kyorugi)">ประเภท 1 (ต่อสู้)</option>
+                            <option value="ประเภท 2 (ร่ายรำ - Poomsae)">ประเภท 2 (ร่ายรำ)</option>
+                            <option value="ประเภท 3 (เตะความเร็ว - Speed Kick)">ประเภท 3 (เตะความเร็ว)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">รุ่นการแข่งขันที่ลงได้ (คำนวณตามอายุ) <span class="text-red-500">*</span></label>
+                        <select id="compMatch" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required disabled>
+                            <option value="">-- ระบบจะล็อกรุ่นตามวันเกิดและคำนำหน้า --</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4 pt-2">
+                <h2 class="text-lg font-bold text-[#00744B] border-b-2 border-[#00744B] pb-1"> ส่วนที่ 2: ข้อมูลผู้ควบคุม / ผู้ดูแลนักกีฬา</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">คำนำหน้า <span class="text-red-500">*</span></label>
+                        <select id="coachPrefix" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
+                            <option value="">-- เลือก --</option>
+                            <option value="นาย">นาย</option>
+                            <option value="นาง">นาง</option>
+                            <option value="นางสาว">นางสาว</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">ชื่อ - นามสกุล <span class="text-red-500">*</span></label>
+                        <input type="text" id="coachName" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" placeholder="ชื่อ-นามสกุล ผู้ปกครองหรือผู้ฝึกสอน" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">เบอร์โทรศัพท์ติดต่อผู้ดูแล <span class="text-red-500">*</span></label>
+                    <input type="tel" id="coachTel" pattern="[0-9]{9,10}" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" placeholder="เช่น 0812345678" required>
+                </div>
+            </div>
+
+            <div class="pt-4">
+                <button type="submit" id="submitBtn" class="w-full bg-[#00744B] hover:bg-[#005a3a] text-white font-bold py-3 px-4 rounded-xl shadow-lg transition duration-200 text-lg">
+                    ส่งข้อมูลใบสมัคร
+                </button>
+            </div>
+        </form>
+    </div>
+    <script>
+        
+        const countylData = {
+            "กรุงเทพกลาง": ["พระนคร", "ดุสิต", "ป้อมปราบศัตรูพ่าย", "สัมพันธวงศ์", "พญาไท", "ราชเทวี", "ห้วยขวาง", "ดินแดง", "วังทองหลาง"],
+            "กรุงเทพเหนือ": ["บางซื่อ", "จตุจักร", "ลาดพร้าว", "หลักสี่", "ดอนเมือง", "สายไหม", "บางเขน"],
+            "กรุงเทพใต้": ["ปทุมวัน", "บางรัก", "ยานนาวา", "สาทร", "บางคอแหลม", "คลองเตย", "วัฒนา", "พระโขนง", "สวนหลวง", "บางนา"],
+            "กรุงเทพตะวันออก": ["คลองสามวา", "มีนบุรี", "ลาดกระบัง", "หนองจอก", "บึงกุ่ม", "คันนายาว", "สะพานสูง", "บางกะปิ", "ประเวศ"],
+            "กรุงธนเหนือ": ["ดุสิต", "พระนคร", "บางกอกน้อย", "บางกอกใหญ่", "บางพลัด", "ธนบุรี", "คลองสาน", "จอมทอง"],
+            "กรุงธนใต้": ["ภาษีเจริญ", "บางแค", "หนองแขม", "ตลิ่งชัน", "ทวีวัฒนา", "บางขุนเทียน", "บางบอน"]
+        };
+
+        const schoolData = {
+            "คลองเตย": ["โรงเรียนศูนย์รวมน้ำใจ", "โรงเรียนวัดสะพาน", "โรงเรียนวัดคลองเตย", "โรงเรียนชุมชนหมู่บ้านพัฒนา"],
+            "คลองสาน": ["โรงเรียนวัดเศวตฉัตร", "โรงเรียนวัดสุทธาราม", "โรงเรียนวัดทองเพลง", "โรงเรียนวัดทองธรรมชาติ", "โรงเรียนวัดทองนพคุณ", "โรงเรียนวัดพิชัยญาติ", "โรงเรียนวัดสุวรรณ", "โรงเรียนมัธยมวัดสุทธาราม "],
+            "คลองสามวา": ["โรงเรียนกลางคลองสอง", "โรงเรียนบางชัน(ปลื้มวิทยานุสรณ์)", "โรงเรียนบ้านแบนชะโด", "โรงเรียนบ้านหนองระแหง(ชมแสงประชานุกูล)", "ประชาราษฎร์อุปถัมภ์วิทยา", "โรงเรียนวัดคู้บอน", "โรงเรียนวัดบัวแก้ว", "โรงเรียนวัดแป้นทอง", "โรงเรียนวัดพระยาสุเรนทร์", "โรงเรียนวัดล้ากะดาน", "โรงเรียนวัดศรีสุก(แย้มเยือนอุปถัมภ์)", "โรงเรียนวัดสุขใจ", "โรงเรียนวัดสุทธิสะอาด", "โรงเรียนสุเหร่าเกาะขุนเณร", "โรงเรียนสุเหร่าคลองสี่", "โรงเรียนสุเหร่าคลองหนึ่ง(มานะราษฎร์บ้ารุง)", "โรงเรียนสุเหร่าสามวา", "โรงเรียนสุเหร่าแสนแสบ " ],
+            "คันนายาว": ["โรงเรียนคันนายาว", "โรงเรียนจินดาบำรุง"],
+            "จตุจักร": ["โรงเรียนบ้านลาดพร้าว ", "โรงเรียนประชานิเวศน์ ", "โรงเรียนมัธยมประชานิเวศน์ ", "โรงเรียนรัตนโกสินทร์สมโภช", "โรงเรียนวัดเทวสุนทร", "โรงเรียนวัดเสมียนนารี", "โรงเรียนเสนานิคม"],
+            "จอมทอง": ["โรงเรียนวัดไทร(ถาวรพรหมานุกูล)", "โรงเรียนวัดนาคนิมิตร", "โรงเรียนวัดนางนอง(พิพัฒน์)", "โรงเรียนวัดบางขุนเทียนนอก", "โรงเรียนวัดบางประทุนนอก", "โรงเรียนวัดโพธิ์แก้ว", "โรงเรียนวัดโพธิ์ทอง", "โรงเรียนวัดมงคลวราราม", "โรงเรียนวัดยายร่ม", "โรงเรียนวัดศาลาครืน", "โรงเรียนวัดสีสุก"],
+            "ดอนเมือง": ["โรงเรียนวัดดอนเมือง(ทหารอากาศอุทิศ)", "โรงเรียนบ้ารุงรวิวรรณวิทยา(ทุ่งสีกัน)", "โรงเรียนประชาอุทิศ(จันทาบอนุสรณ์) ", "โรงเรียนเปรมประชา", "โรงเรียนพหลโยธิน(พวงเจริญอุปถัมภ์) ", "โรงเรียนวัดเวฬุวนาราม (สินทรัพย์อนุสรณ์)"],
+            "ดินแดง": ["โรงเรียนวิชากร", "โรงเรียนวิชูทิศ", "โรงเรียนสามเสนนอก(ประชาราษฎร์อนุกูล)"],
+            "ดุสิต": ["โรงเรียนวัดเบญจมบพิตร", "โรงเรียนวัดจันทรสโมสร", "โรงเรียนวัดเทวราชกุญชร", "โรงเรียนวัดธรรมาภิรตาราม", "โรงเรียนวัดประชาระบือธรรม ", "โรงเรียนวัดสวัสดิ์วารีสีมาราม", "โรงเรียนวัดราชผาติการาม", "โรงเรียนวัดสมณานัมบริหาร", "โรงเรียนสุโขทัย"],
+            "ตลิ่งชัน": ["โรงเรียนฉิมพลี", "โรงเรียนชุมทางตลิ่งชัน", "โรงเรียนวัดกระโจมทอง", "โรงเรียนวัดเกาะ", "โรงเรียนวัดไก่เตีย(สวัสดิ์ประชานุกูล)", "โรงเรียนวัดชัยพฤกษมาลา", "โรงเรียนวัดช่างเหล็ก", "โรงเรียนวัดตลิ่งชัน", "โรงเรียนวัดทอง(อุดมศิลปวิทยาคาร)", "โรงเรียนวัดประสาท", "โรงเรียนวัดปากน ้าฝั่งเหนือ", "โรงเรียนวัดพิกุล", "โรงเรียนวัดโพธิ์(ราษฎร์ผดุงผล)", "โรงเรียนวัดมะกอก", "โรงเรียนวัดรัชฎาธิฐาน", "โรงเรียนวัดอินทราวาส"],
+            "ทวีวัฒนา": ["โรงเรียนคลองต้นไทร(สุขล้อมอุทิศ)", "โรงเรียนคลองทวีวัฒนา", "โรงเรียนคลองบางพรหม", "โรงเรียนคลองมหาสวัสดิ์", "โรงเรียนตั้งพิรุฬห์ธรรม", "โรงเรียนวัดปุรณาวาส", "โรงเรียนมัธยมปุรณาวาส"],
+            "ทุ่งครุ": ["โรงเรียนคลองรางจาก", "โรงเรียนชูสินทองประดิษฐ์อนุสรณ์", "โรงเรียนนาหลวง", "โรงเรียนบางมด(ตันเปาว์วิทยาคาร)", "โรงเรียนรางราชพฤกษ์(นุชมีอุทิศ)", "โรงเรียนราษฎร์บูรณะ", "โรงเรียนวัดทุ่งครุ", "โรงเรียนสามัคคีบำรุง"],
+            "ธนบุรี": ["โรงเรียนวัดกระจับพินิจ", "โรงเรียนวัดกันตทาราราม", "โรงเรียนวัดกัลยาณมิตร", "โรงเรียนวัดขุนจันทร์", "โรงเรียนวัดดาวคนอง", "โรงเรียนวัดบางน้ำชน", "โรงเรียนวัดบางสะแกนอก", "โรงเรียนวัดบางสะแกใน", "โรงเรียนวัดบุคคโล", "โรงเรียนวัดประดิษฐาราม", "โรงเรียวัดประยุรวงศ์", "โรงเรียนวัดโพธินิมิตร", "โรงเรียนวัดราชคฤห", "โรงเรียนวัดราชวรินทร", "โรงเรียนวัดเวฬุราชิณ", "โรงเรียนวัดใหญ่ศรีสุพรรณ", "โรงเรียนวัดใหม่ยายนุ้ย"],
+            "บางกะปิ": ["โรงเรียนไขศรีปราโมทย์อนุสรณ์", "โรงเรียนคลองกะจะ", "โรงเรียนบ้านบางกะป", "โรงเรียนมัธยมบ้านบางกะป", "โรงเรียนล้าสาลี(ราษฎร์บำรุง)", "โรงเรียนวัดเทพลีลา", "โรงเรียนวัดบึงทองหลาง", "โรงเรียนสุเหร่าคลองจั่น", "โรงเรียนวัดศรีบุญเรือง", "โรงเรียนสุเหร่าวังใหญ", "โรงเรียนสุเหร่าหัวหมากน้อย"],
+            "บางกอกน้อย": ["โรงเรียนวัดเจ้าอาม", "โรงเรียนวัดดงมูลเหล็ก", "โรงเรียนวัดดุสิตาราม", "โรงเรียนวัดบางขุนนนท์", "โรงเรียนวัดบางเสาธง", "โรงเรียนวัดปฐมบุตรอิศราราม", "โรงเรียนวัดพระยาทำ", "โรงเรียนวัดโพธิ์เรียง", "โรงเรียนวัดยางสุทธาราม", "โรงเรียนวัดวิเศษการ", "โรงเรียนวัดศรีสุดาราม", "โรงเรียนวัดสุวรรณคีร", "โรงเรียนวัดสุวรรณาราม", "โรงเรียนวัดอัมพวา"],
+            "บางกอกใหญ่": ["โรงเรียนวัดดีดวด", "โรงเรียนวัดท่าพระ", "โรงเรียนวัดนาคกลาง", "โรงเรียนวัดประดู่ฉิมพล", "โรงเรียนวัดราชสิทธาราม", "โรงเรียนวัดใหม่พิเรนทร", "โรงเรียนวัดมะลิ"],
+            "บางขุนเทียน": ["โรงเรียนแก้วข้าทับอุปถัมภ์", "โรงเรียนคลองพิทยาลงกรณ์", "โรงเรียนราชมนตรี(ปลืม-เชื่อมนุกูล)", "โรงเรียนบางขุนเทียนศึกษา", "โรงเรียนวัดกก", "โรงเรียนวัดกำแพง", "โรงเรียนวัดท่าข้าม", "โรงเรียนวัดบัวผัน", "โรงเรียนวัดบางกระดี่", "โรงเรียนวัดประชาบ้ารุง", "โรงเรียนวัดเลา", "โรงเรียนวัดสะแกงาม", "โรงเรียนวัดแสมดำ", "โรงเรียนวัดหัวกระบือ", "โรงเรียนศาลเจ้า(ห้าวนุกูลวิทยา)", "โรงเรียนหมู่บ้านเกาะโพธิ์"],
+            "บางเขน": ["โรงเรียนไทยนิยมสงเคราะห์", "โรงเรียนบ้านคลองบัว", "โรงเรียนบ้านบัวมล(เจริญราษฎร์อุทิศ)", "โรงเรียนประชาภิบาล", "โรงเรียนวัดไตรรัตนาราม"],
+            "บางคอแหลม": ["โรงเรียนวัดจันทร์นอก", "โรงเรียนวัดจันทร์ใน", "โรงเรียนวัดไทร", "โรงเรียนวัดบางโคล่นอก", "โรงเรียนวัดไผ่เงินโชตนาราม", "โรงเรียนวัดราชสิงขร", "โรงเรียนวัดลาดบัวขาว"],
+            "บางแค": ["โรงเรียนคลองหนองใหญ่", "โรงเรียนบางแค(เนื่องสังวาลย์อนุสรณ์)", "โรงเรียนบางแคเหนือ", "โรงเรียนบางเชือกหนัง", "โรงเรียนบางไผ่(บ้านนายพันแก้วขาว)", "โรงเรียนเพชรเกษม(จตุรงค์สงครามอนุสรณ์)", "โรงเรียนวัดบุณยประดิษฐ์", "โรงเรียนวัดพรหมสุวรรณสามัคค", "โรงเรียนวัดม่วง", "โรงเรียนวัดราษฎร์บำรุง(งามศิริวิทยาคาร)", "โรงเรียนวัดศาลาแดง", "โรงเรียนหมู่บ้านเศรษฐกิจ"],
+            "บางซื่อ": ["โรงเรียนวัดทองสุทธาราม", "โรงเรียนวัดบางโพโอมาวาส", "โรงเรียนวัดประชาศรัทธาธรรม", "โรงเรียนวัดประดู่ธรรมาธิปัตย", "โรงเรียนวัดมัชฌันติการาม", "โรงเรียนวัดเลียบราษฎร์บำรุง", "โรงเรียนวัดสร้อยทอง"],
+            "บางนา": ["โรงเรียนผ่องพลอยอนุสรณ", "โรงเรียนเพียนพินอนุสรณ", "โรงเรียนรุ่งเรืองอุปถัมภ", "โรงเรียนวัดบางนานอก", "โรงเรียนวัดบางนาใน", "โรงเรียนศรีเอี่ยมอนุสรณ", "โรงเรียนอ้านวยกนกศิริอนุสรณ์"],
+            "บางบอน": ["โรงเรียนบ้านนายผล(แม้นสุวรรณอุปถัมภ์)", "โรงเรียนบ้านนายสี", "โรงเรียนบ้านนายเหรียญ", "โรงเรียนพรหมราษฎร์รังสรรค์ ", "โรงเรียนพระยามนธาตุราชศรีพิจิตร์ ", "โรงเรียนวัดนินสุขาราม", "โรงเรียนวัดบางบอน", "โรงเรียนสถานีพรมแดน", "โรงเรียนคงโครัดอุทิศ"],
+            "บางพลัด": ["โรงเรียนบางยี่ขันวิทยาคม", "โรงเรียนวัดคฤหบดี(จันทรสถิตย์)", "โรงเรียนวัดฉัตรแก้วจงกลณี", "โรงเรียนวัดเทพากร(เลี่ยมมาตุทิศ)", "โรงเรียนวัดบางพลัด(ป.สุวณโณ)", "โรงเรียนวัดเปาโรหิตย", "โรงเรียนวัดรวก", "โรงเรียนวัดวิมุตยาราม", "โรงเรียนวัดพระยาศิริไอยสวรรค์", "โรงเรียนวัดสามัคคีสุทธาวาส", "โรงเรียนวัดอาวุธวิกสิตาราม"],
+            "บางรัก": ["โรงเรียนวัดแก้วแจ่มฟ้า", "โรงเรียนวัดม่วงแค", "โรงเรียนวัดมหาพฤฒาราม", "โรงเรียนวัดสวนพล", "โรงเรียนวัดหัวล้าโพง"],
+            "บึงกุ่ม": ["โรงเรียนคลองกุ่ม", "โรงเรียนคลองล้าเจียก", "โรงเรียนประภาสวิทยา", "โรงเรียนพิชัยพัฒนา", "โรงเรียนแย้มจาดวิชชานุสรณ์", "โรงเรียนวัดนวลจันทร์", "โรงเรียนวัดบางเตย", "โรงเรียนวัดพิชัย"],
+            "ปทุมวัน": ["โรงเรียนวัดบรมนิวาส", "โรงเรียนปลูกจิต", "โรงเรียนวัดชัยมงคล", "โรงเรียนวัดดวงแข", "โรงเรียนวัดปทุมวนารามในพระราชูปถัมภ์สมเด็จพระเทพรัตนราชสุดาฯสยามบรมราชกุมารี ", "โรงเรียนวัดสระบัว", "โรงเรียนสวนลุมพินี"],
+            "ประเวศ": ["โรงเรียนแก่นทองอุปถัมภ์", "โรงเรียนคชเผือกอนุสรณ์", "โรงเรียนคลองปักหลัก", "โรงเรียนคลองมะขามเทศ", "โรงเรียนงามมานะ(แผน-ทับอุทิศ)", "โรงเรียนมัธยมสุวิทย์เสรีอนุสรณ์", "โรงเรียนวัดกระทุ่มเสือปลา", "โรงเรียนวัดตะกล่ำ", "โรงเรียนสุวิทย์เสรีอนุสรณ์", "โรงเรียนสุเหร่าจรเข้ขบ", "โรงเรียนสุเหร่าทับช้าง", "โรงเรียนสุเหร่าทางควาย", "โรงเรียนสุเหร่าบ้านม้า", "โรงเรียนสุเหร่าบึงหนองบอน", "โรงเรียนสุเหร่าศาลาลอย", "โรงเรียนอยู่เป็นสุขอนุสรณ์"],
+            "ป้อมปราบศัตรูพ่าย": ["โรงเรียนวัดคณิกาผล", "โรงเรียนวัดดิสานุการาม", "โรงเรียนวัดพระพิเรนทร์", "โรงเรียนวัดสิตาราม"],
+            "พญาไท": ["โรงเรียนวัดไผ่ตัน"],
+            "พระนคร": ["โรงเรียนราชบพิธ", "โรงเรียนวัดตรีทศเทพ", "โรงเรียนวัดพระเชตุพน", "โรงเรียนวัดมกุฏกษัตริยาราม", "โรงเรียนวัดมหรรณพารามในพระราชูปถัมภ์สมเด็จพระเทพรัตนราชสุดาฯสยามบรมราชกุมารี", "โรงเรียนวัดมหาธาตุ", "โรงเรียนวัดราชนัดดา", "โรงเรียนวัดราชบูรณะ", "โรงเรียนวัดสุทัศน์", "โรงเรียนวัดใหม่อมตรส", "โรงเรียนวัดอินทรวิหาร"],
+            "ภาษีเจริญ": ["โรงเรียนบางจาก", "โรงเรียนวัดก้าแพง", "โรงเรียนวัดโคนอน", "โรงเรียนวัดจันทร์ประดิษฐาราม", "โรงเรียนวัดชัยฉิมพล", "โรงเรียนวัดตะล่อม", "โรงเรียนวัดโตนด", "โรงเรียนวัดทองศาลางาม", "โรงเรียนวัดนิมมานรดี", "โรงเรียนวัดประดู่บางจาก(พ่วงอุทิศ)", "โรงเรียนวัดมะพร้าวเตี้ย", "โรงเรียนวัดวิจิตรการนิมิตร", "โรงเรียนวัดอ่างแก้ว(จีบปานขำ)"],
+            "มีนบุรี": ["โรงเรียนคลองสองต้นนุ่น", "โรงเรียนคลองสาม", "โรงเรียนบ้านเกาะ", "โรงเรียนบึงขวาง(มหาดไทยอุปถัมภ์)", "โรงเรียนมีนบุรี", "โรงเรียนวังเล็กวิทยานุสรณ", "โรงเรียนวัดทองสัมฤทธิ์", "โรงเรียนวัดบ้าเพ็ญเหนือ", "โรงเรียนวัดแสนสุข", "โรงเรียนวัดใหม่ล้านกแขวก", "โรงเรียนศาลาคู้", "โรงเรียนสุเหร่าทรายกองดิน", "โรงเรียนสุเหร่าบางชัน"],
+            "ยานนาวา": ["โรงเรียนวัดดอกไม้", "โรงเรียนวัดช่องลม", "โรงเรียนวัดคลองภูมิ", "โรงเรียนวัดคลองใหม", "โรงเรียนวัดช่องนนทรี", "โรงเรียนวัดปริวาศ"],
+            "ราชเทวี":  ["โรงเรียนกิ่งเพชร", "โรงเรียนวัดดิสหงสาราม", "โรงเรียนวัดทัศนารุณสุนทริการาม", "โรงเรียนวัดพระยายัง"],
+            "ราษฎร์บูรณะ": ["โรงเรียนวัดบางปะกอก", "โรงเรียนรัตนจีนะอุทิศ", "โรงเรียนวัดประเสริฐสุทธาวาส", "โรงเรียนวัดแจงร้อน", "โรงเรียนวัดสน", "โรงเรียนวัดสารอด"],
+            "ลาดกระบัง": ["โรงเรียนขุมทอง(เพชรทองค้าอุปถัมภ์)", "โรงเรียนเคหะชุมชนลาดกระบัง", "โรงเรียนแดงเป้า(สิงสุขบุรณะ)", "โรงเรียนต้าบลขุมทอง(ประชาอุทิศ)", "โรงเรียนประสานสามัคคี(บ้านทับยาว)", "โรงเรียนล้าพะอง", "โรงเรียนวัดขุมทอง", "โรงเรียนวัดทิพพาวาส", "โรงเรียนวัดบำรุงรื่น", "โรงเรียนวัดบึงบัว", "โรงเรียนวัดปลูกศรัทธา", "โรงเรียนวัดปากบึง", "โรงเรียนวัดพลมานีย์", "โรงเรียนวัดราชโกษา", "โรงเรียนวัดลาดกระบัง", "โรงเรียนวัดลานบุญ", "โรงเรียนวัดสังฆราชา", "โรงเรียนวัดสุทธาโภชน์", "โรงเรียนสุเหร่าล้านายโส", "โรงเรียนแสงหิรัญวิทยา"],
+            "ลาดพร้าว": ["โรงเรียนวัดลาดพร้าว", "โรงเรียนวัดลาดปลาเค้า", "โรงเรียนลอยสายอนุสรณ", "โรงเรียนเพชรถนอม (คลองเสือน้อย)", "โรงเรียนเทพวิทยา", "โรงเรียนคลองทรงกระเทียม"],
+            "วังทองหลาง": ["โรงเรียนวัดสามัคคีธรรม", "โรงเรียนสุเหร่าดอนสะแก", "โรงเรียนสุเหร่าลาดพร้าว(อามินเซ็นอุปถัมภ์)"],
+            "วัฒนา": ["โรงเรียนวัดธาตุทอง", "โรงเรียนแจ่มจันทร์", "โรงเรียนวัดภาษี", "โรงเรียนวิจิตรวิทยา", "โรงเรียนสวัสดีวิทยา", "โรงเรียนสุเหร่าบางมะเขือ", "โรงเรียนสุเหร่าบ้านดอน", "โรงเรียนสุเหร่าสามอิน"],
+            "สะพานสูง": ["โรงเรียนวัดลาดบัวขาว", "โรงเรียนสมโภชกรุงอนุสรณ์(200ปี)", "โรงเรียนสามแยกคลองหลอแหล", "โรงเรียนสุเหร่าซีรอ", "โรงเรียนสุเหร่าทับช้างคลองบน", "โรงเรียนสุเหร่าลาดบัวขาว"],
+            "สาทร": ["โรงเรียนวัดดอน", "โรงเรียนวัดยานนาวา"],
+            "สายไหม": ["โรงเรียนซอยแอนเนกซ", "โรงเรียนประชานุกูล", "โรงเรียนพรพระร่วงประสิทธ", "โรงเรียนวัดเกาะสุวรรณาราม", "โรงเรียนฤทธิยะวรรณาลัย", "โรงเรียนวัดราษฎร์นิยมธรรม", "โรงเรียนวัดหนองใหญ่", "โรงเรียนสายไหม", "โรงเรียนออเงิน"],
+            "สัมพันธวงศ์": ["โรงเรียนวัดจักรวรรดิ", "โรงเรียนวัดปทุมคงคา", "โรงเรียนวัดสัมพันธวงศ์"],
+            "สวนหลวง": ["โรงเรียนคลองกลันตัน", "โรงเรียนนาคนาวาอุปถัมภ์", "โรงเรียนมัธยมนาคนาวาอุปถัมภ์", "โรงเรียนวัดใต้(ราษฎรนิมิต)", "โรงเรียนวัดทองใน", "โรงเรียนวัดปากบ่อ", "โรงเรียนสุเหร่าใหม่", "โรงเรียนหัวหมาก"],
+            "หนองจอก": ["โรงเรียนคลองสอง", "โรงเรียนคารีอุปถัมภ์", "โรงเรียนนีลราษฎร์อุปถัมภ์", "โรงเรียนบ้านเจียรดับ", "โรงเรียนบ้านลำต้นกล้วย", "โรงเรียนผลลีรุ่งเรือง", "โรงเรียนลำเจดีย", "โรงเรียนลำบุหรี่พวง", "โรงเรียนลำผักชี", "โรงเรียนวัดทรัพย์สโมสร", "โรงเรียนวัดพระยาปลา", "โรงเรียนวัดราษฎร์บำรุง", "โรงเรียนวัดลำต้อยติ่ง", "โรงเรียนวัดสามง่าม", "โรงเรียนวัดสีชมพ", "โรงเรียนวัดแสนเกษม", "โรงเรียนวัดหนองจอก(ภักดีนรเศรษฐ)", "โรงเรียนวัดใหม่กระทุ่มล้ม", "โรงเรียนวัดใหม่เจริญราษฎร์", "โรงเรียนวัดอู่ตะเภา", "โรงเรียนศิริวังวิทยาคาร", "โรงเรียนสามแยกท่าไข่", "โรงเรียนสุเหร่าคลองเก้า", "โรงเรียนสุเหร่าคลองสิบ", "โรงเรียนสุเหร่าคลองสิบเอ็ด", "โรงเรียนสุเหร่านาตับ", "โรงเรียนสุเหร่าบ้านเกาะ", "โรงเรียนสุเหร่าลำแขก", "โรงเรียนสุเหร่าศาลาแดง", "โรงเรียนสุเหร่าสนามกลางลำ", "โรงเรียนสุเหร่าหะยีมินา", "โรงเรียนสุเหร่าใหม่", "โรงเรียนสุเหร่าอีรั้ว", "โรงเรียนหนองจอกพิทยานุสรณ์", "โรงเรียนหลวงแพ่ง(บำรุงรัฐกิจ)", "โรงเรียนอิสลามล้าไพร"],
+            "หนองเเขม": ["โรงเรียนมนต์จรัสสิงห์อนุสรณ์", "โรงเรียนบ้านขุนประเทศ", "โรงเรียนประชาบำรุง", "โรงเรียนวัดศรีนวลธรรมวิมล", "โรงเรียนวัดหนองแขม", "โรงเรียนวัดอุดมรังสี"],
+            "หลักสี่": ["โรงเรียนการเคหะท่าทราย", "โรงเรียนเคหะทุ่งสองห้องวิทยา 1", "โรงเรียนเคหะทุ่งสองห้องวิทยา 2", "โรงเรียนทุ่งสองห้อง(คุปตัษเฐียรอุทิศ)", "โรงเรียนบางเขน(ไว้สาลีอนุสรณ์)", "โรงเรียนวัดหลักสี่(ทองใบ ทิวารี)"],
+            "ห้วยขวาง": ["โรงเรียนประชาราษฎร์บ้าเพ็ญ", "โรงเรียนพระราม ๙ กาญจนาภิเษก", "โรงเรียนวัดใหม่ช่องลม"]
+
+        };
+
+//ข้อมูลมาสเตอร์รุ่นการแข่งขันเทควันโด
+        const matchRules = [
+         //ประเภทชาย/หญิง รุ่นอายุไม่เกิน 8 ปี
+            //ชาย
+            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 17 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 19 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 21 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 23 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 25 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 28 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 31 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักเกิน 31 กก.' },
+            //หญิง
+            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 17 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 19 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 21 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 23 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 25 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 28 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 31 กก.' },
+            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักเกิน 31 กก.' },
+        //ประเภทชาย/หญิง รุ่นอายุ 9-10 ปี
+            //ชาย
+            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 19 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 21 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 23 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 25 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 28 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 31 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 34 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักเกิน 34 กก.' },
+
+            //หญิง
+            { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 19 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 21 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 23 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 25 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 28 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 31 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 34 กก.' },
+            { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักเกิน 34 กก.' },
+
+            { minAge: 11, maxAge: 12, gender: 'M', label: 'ชาย รุ่นอายุ 11-12 ปี น้ำหนักไม่เกิน 34 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'F', label: 'หญิง รุ่นอายุ 11-12 ปี น้ำหนักไม่เกิน 32 กก.' },
+
+            { minAge: 13, maxAge: 14, gender: 'M', label: 'เยาวชนชาย รุ่นอายุ 13-14 ปี น้ำหนักไม่เกิน 45 กก.' },
+            { minAge: 13, maxAge: 14, gender: 'F', label: 'เยาวชนหญิง รุ่นอายุ 13-14 ปี น้ำหนักไม่เกิน 42 กก.' },
+
+            { minAge: 15, maxAge: 17, gender: 'M', label: 'เยาวชนชาย รุ่นอายุ 15-17 ปี น้ำหนักไม่เกิน 55 กก.' },
+            { minAge: 15, maxAge: 17, gender: 'F', label: 'เยาวชนหญิง รุ่นอายุ 15-17 ปี น้ำหนักไม่เกิน 49 กก.' },
+            
+            { minAge: 18, maxAge: 99, gender: 'M', label: 'ประชาชนชาย เกิน 18 ปีขึ้นไป น้ำหนักไม่เกิน 68 กก.' },
+            { minAge: 18, maxAge: 99, gender: 'F', label: 'ประชาชนหญิง เกิน 18 ปีขึ้นไป น้ำหนักไม่เกิน 57 กก.' }
+        ];
+
+        function calculateAge(dobValue) {
+            if (!dobValue) return 0;
+            const today = new Date();
+            const birth = new Date(dobValue);
+            let age = today.getFullYear() - birth.getFullYear();
+            const monthDiff = today.getMonth() - birth.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+     
+
+
+// 2. จับ Selectorและเชื่อมไอดีจาก HTML ใ
+const districtSelect = document.getElementById('districtGroup');
+const countylSelect = document.getElementById('countylSelect'); 
+const schoolSelect = document.getElementById('school');
+const dobInput = document.getElementById('dob');
+const prefixSelect = document.getElementById('prefix');
+const compTypeSelect = document.getElementById('compType');
+const compMatchSelect = document.getElementById('compMatch');
+
+// 3. ฟังก์ชันดักจับคำสั่งเปลี่ยนกลุ่มเขต -> แสดงรายชื่อเขต
+districtSelect.addEventListener('change', function() {
+    const selectedGroup = this.value;
+    
+    // ล้างค่าในดรอปดาวน์เขตเดิมออกก่อน
+    countylSelect.innerHTML = '<option value="">-- เลือกเขต --</option>';
+    
+    // ตรวจสอบว่ามีข้อมูลกลุ่มเขตที่เลือกในฐานข้อมูล countylData ไหม
+    if (selectedGroup && countylData[selectedGroup]) {
+        countylSelect.disabled = false;
+        
+        // วนลูปนำรายชื่อเขตมาแสดงใน Select
+        countylData[selectedGroup].forEach(countylName => {
+            const el = document.createElement('option');
+            el.value = countylName;
+            el.textContent = "เขต" + countylName; // เติมคำว่าเขตให้สวยงาม
+            countylSelect.appendChild(el);
+        });
+    } else {
+        countylSelect.disabled = true;
+        countylSelect.innerHTML = '<option value="">-- กรุณาเลือกกลุ่มเขตก่อน --</option>';
+    }
+});
+
+        
+        function filterCompetitionRules() {
+            const age = calculateAge(dobInput.value);
+            const prefix = prefixSelect.value;
+            const compType = compTypeSelect.value;
+
+            if (!dobInput.value || !prefix || !compType) {
+                compMatchSelect.disabled = true;
+                compMatchSelect.innerHTML = '<option value="">-- ระบบจะล็อกรุ่นตามวันเกิดและคำนำหน้า --</option>';
+                return;
+            }
+
+            const detectedGender = (prefix === 'นาย') ? 'M' : 'F';
+            const eligibleMatches = matchRules.filter(item => age >= item.minAge && age <= item.maxAge && item.gender === detectedGender);
+
+            compMatchSelect.innerHTML = '<option value="">-- เลือกรุ่นรุ่นน้ำหนักที่เข้าแข่ง --</option>';
+            
+            if (eligibleMatches.length > 0) {
+                compMatchSelect.disabled = false;
+                eligibleMatches.forEach(match => {
+                    const el = document.createElement('option');
+                    const finalizedLabel = `${compType} | ${match.label}`;
+                    el.value = finalizedLabel;
+                    el.textContent = match.label;
+                    compMatchSelect.appendChild(el);
+                });
+            } else {
+                compMatchSelect.disabled = true;
+                compMatchSelect.innerHTML = `<option value="">-- ไม่พบรุ่นอายุ ${age} ปี สำหรับเพศนี้ --</option>`;
+            }
+        }
+
+        dobInput.addEventListener('change', filterCompetitionRules);
+        prefixSelect.addEventListener('change', filterCompetitionRules);
+        compTypeSelect.addEventListener('change', filterCompetitionRules);
+
+        document.getElementById('regForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+
+            const computedAge = calculateAge(dobInput.value);
+            const finalGender = (prefixSelect.value === 'นาย') ? 'ชาย' : 'หญิง';
+
+            const submissionData = {
+                prefix: prefixSelect.value,
+                fullName: document.getElementById('fullName').value,
+                age: computedAge,
+                gender: finalGender,
+                dob: dobInput.value,
+                education: document.getElementById('education').value,
+                districtGroup: districtSelect.value,
+                school: schoolSelect.value,
+                competition: compMatchSelect.value,
+                coachPrefix: document.getElementById('coachPrefix').value,
+                coachName: document.getElementById('coachName').value,
+                coachTel: document.getElementById('coachTel').value
+            };
+
+            try {
+                submitBtn.disabled = true;
+                submitBtn.innerText = "กำลังทำการบันทึกข้อมูลกรุณารอสักครู่...";
+
+                const APPS_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+                if (APPS_SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+                    await fetch(APPS_SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(submissionData)
+                    });
+                } else {
+                    console.log("ส่งข้อมูลสำเร็จ (โหมดจำลองพรีวิว):", submissionData);
+                }
+
+                alert('🎉 ลงทะเบียนใบสมัครนักกีฬาเทควันโดเรียบร้อยแล้ว!');
+                document.getElementById('regForm').reset();
+                schoolSelect.disabled = true;
+                compMatchSelect.disabled = true;
+
+            } catch (err) {
+                console.error("Error submitting form:", err);
+                alert('เกิดข้อผิดพลาดทางเทคนิคในการเชื่อมต่อระบบฐานข้อมูล');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "ส่งข้อมูลใบสมัคร";
+            }
+        });
     </script>
-  </body>
+</body>
 </html>
