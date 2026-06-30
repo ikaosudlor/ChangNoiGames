@@ -49,13 +49,15 @@
         <form id="regForm" class="p-5 sm:p-8 space-y-6">
             
             <div class="space-y-4">
-                <h2 class="text-lg font-bold text-[#00744B] border-b-2 border-[#00744B] pb-1">🥋 ส่วนที่ 1: ข้อมูลนักกีฬา</h2>
+                <h2 class="text-lg font-bold text-[#00744B] border-b-2 border-[#00744B] pb-1">ส่วนที่ 1: ข้อมูลนักกีฬา</h2>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-1">คำนำหน้า <span class="text-red-500">*</span></label>
                         <select id="prefix" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
                             <option value="">-- เลือก --</option>
+                            <option value="เด็กชาย">เด็กชาย</option>
+                            <option value="เด็กหญิง">เด็กหญิง</option>
                             <option value="นาย">นาย</option>
                             <option value="นาง">นาง</option>
                             <option value="นางสาว">นางสาว</option>
@@ -71,16 +73,31 @@
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-1">วันเดือนปีเกิด <span class="text-red-500">*</span></label>
                         <input type="date" id="dob" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
+    
+                         <!-- 🟢 เพิ่มโค้ดบรรทัดล่างนี้เข้าไป เพื่อเอาไว้โชว์อายุแบบละเอียด -->
+                        <p id="ageDisplay" class="text-sm text-gray-600 mt-1 font-medium"></p>
                     </div>
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-1">กำลังศึกษาอยู่ระดับชั้น <span class="text-red-500">*</span></label>
-                        <select id="education" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
-                            <option value="">-- เลือก --</option>
-                            <option value="ประถมศึกษา">ประถมศึกษา</option>
-                            <option value="มัธยมศึกษาตอนต้น">มัธยมศึกษาตอนต้น</option>
-                            <option value="มัธยมศึกษาตอนปลาย / อาชีวศึกษา">มัธยมศึกษาตอนปลาย / อาชีวศึกษา</option>
-                            <option value="อุดมศึกษา">อุดมศึกษา</option>
-                        </select>
+<select id="education" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
+    <option value="">-- เลือก --</option>
+    
+    <!-- ประถมศึกษา -->
+    <option value="ประถมศึกษาปีที่1">ประถมศึกษาปีที่1</option>
+    <option value="ประถมศึกษาปีที่2">ประถมศึกษาปีที่2</option>
+    <option value="ประถมศึกษาปีที่3">ประถมศึกษาปีที่3</option>
+    <option value="ประถมศึกษาปีที่4">ประถมศึกษาปีที่4</option>
+    <option value="ประถมศึกษาปีที่5">ประถมศึกษาปีที่5</option>
+    <option value="ประถมศึกษาปีที่6">ประถมศึกษาปีที่6</option>
+    
+    <!-- มัธยมศึกษา --> 
+    <option value="มัธยมศึกษาปีที่1">มัธยมศึกษาปีที่1</option>
+    <option value="มัธยมศึกษาปีที่2">มัธยมศึกษาปีที่2</option>
+    <option value="มัธยมศึกษาปีที่3">มัธยมศึกษาปีที่3</option>
+    <option value="มัธยมศึกษาปีที่4">มัธยมศึกษาปีที่4</option>
+    <option value="มัธยมศึกษาปีที่5">มัธยมศึกษาปีที่5</option>
+    <option value="มัธยมศึกษาปีที่6">มัธยมศึกษาปีที่6</option>
+</select>
                     </div>
                 </div>
 
@@ -109,29 +126,15 @@
                             <option value="">-- กรุณาเลือกเขตก่อน --</option>
                         </select>
                     </div>
-                </div>
-                
-
-                <!-- ปรับกล่องนี้ให้ออกใสๆ เขียวอ่อนจางๆ โชว์ลายน้ำทะลุผ่านด้านล่างเช่นกัน -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#f1f8e9]/40 p-4 rounded-xl border border-gray-200 backdrop-blur-xs">
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">ประเภทการแข่งขัน <span class="text-red-500">*</span></label>
-                        <select id="compType" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required>
-                            <option value="">-- เลือกประเภทการแข่ง --</option>
-                            <option value="ประเภท 1 (ต่อสู้ - Kyorugi)">ประเภท 1 (ต่อสู้)</option>
-                            <option value="ประเภท 2 (ร่ายรำ - Poomsae)">ประเภท 2 (ร่ายรำ)</option>
-                            <option value="ประเภท 3 (เตะความเร็ว - Speed Kick)">ประเภท 3 (เตะความเร็ว)</option>
-                        </select>
-                    </div>
-                    <div>
+                    
+                     <div>  
                         <label class="block text-sm font-semibold text-gray-700 mb-1">รุ่นการแข่งขันที่ลงได้ (คำนวณตามอายุ) <span class="text-red-500">*</span></label>
                         <select id="compMatch" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white/90 focus:ring-2 focus:ring-[#00744B] focus:outline-none" required disabled>
                             <option value="">-- ระบบจะล็อกรุ่นตามวันเกิดและคำนำหน้า --</option>
                         </select>
-                    </div>
+                     </div>
                 </div>
-            </div>
-
+            
             <div class="space-y-4 pt-2">
                 <h2 class="text-lg font-bold text-[#00744B] border-b-2 border-[#00744B] pb-1"> ส่วนที่ 2: ข้อมูลผู้ควบคุม / ผู้ดูแลนักกีฬา</h2>
                 
@@ -213,7 +216,7 @@
             "ราชเทวี":  ["โรงเรียนกิ่งเพชร", "โรงเรียนวัดดิสหงสาราม", "โรงเรียนวัดทัศนารุณสุนทริการาม", "โรงเรียนวัดพระยายัง"],
             "ราษฎร์บูรณะ": ["โรงเรียนวัดบางปะกอก", "โรงเรียนรัตนจีนะอุทิศ", "โรงเรียนวัดประเสริฐสุทธาวาส", "โรงเรียนวัดแจงร้อน", "โรงเรียนวัดสน", "โรงเรียนวัดสารอด"],
             "ลาดกระบัง": ["โรงเรียนขุมทอง(เพชรทองค้าอุปถัมภ์)", "โรงเรียนเคหะชุมชนลาดกระบัง", "โรงเรียนแดงเป้า(สิงสุขบุรณะ)", "โรงเรียนต้าบลขุมทอง(ประชาอุทิศ)", "โรงเรียนประสานสามัคคี(บ้านทับยาว)", "โรงเรียนล้าพะอง", "โรงเรียนวัดขุมทอง", "โรงเรียนวัดทิพพาวาส", "โรงเรียนวัดบำรุงรื่น", "โรงเรียนวัดบึงบัว", "โรงเรียนวัดปลูกศรัทธา", "โรงเรียนวัดปากบึง", "โรงเรียนวัดพลมานีย์", "โรงเรียนวัดราชโกษา", "โรงเรียนวัดลาดกระบัง", "โรงเรียนวัดลานบุญ", "โรงเรียนวัดสังฆราชา", "โรงเรียนวัดสุทธาโภชน์", "โรงเรียนสุเหร่าล้านายโส", "โรงเรียนแสงหิรัญวิทยา"],
-            "ลาดพร้าว": ["โรงเรียนวัดลาดพร้าว", "โรงเรียนวัดลาดปลาเค้า", "โรงเรียนลอยสายอนุสรณ", "โรงเรียนเพชรถนอม (คลองเสือน้อย)", "โรงเรียนเทพวิทยา", "โรงเรียนคลองทรงกระเทียม"],
+            "ลาดพร้าว": ["โรงเรียนวัดลาดพร้าว", "โรงเรียนวัดลาดปลาเค้า", "โรงเรียนลอยสายอนุสรณ์", "โรงเรียนเพชรถนอม (คลองเสือน้อย)", "โรงเรียนเทพวิทยา", "โรงเรียนคลองทรงกระเทียม"],
             "วังทองหลาง": ["โรงเรียนวัดสามัคคีธรรม", "โรงเรียนสุเหร่าดอนสะแก", "โรงเรียนสุเหร่าลาดพร้าว(อามินเซ็นอุปถัมภ์)"],
             "วัฒนา": ["โรงเรียนวัดธาตุทอง", "โรงเรียนแจ่มจันทร์", "โรงเรียนวัดภาษี", "โรงเรียนวิจิตรวิทยา", "โรงเรียนสวัสดีวิทยา", "โรงเรียนสุเหร่าบางมะเขือ", "โรงเรียนสุเหร่าบ้านดอน", "โรงเรียนสุเหร่าสามอิน"],
             "สะพานสูง": ["โรงเรียนวัดลาดบัวขาว", "โรงเรียนสมโภชกรุงอนุสรณ์(200ปี)", "โรงเรียนสามแยกคลองหลอแหล", "โรงเรียนสุเหร่าซีรอ", "โรงเรียนสุเหร่าทับช้างคลองบน", "โรงเรียนสุเหร่าลาดบัวขาว"],
@@ -222,44 +225,41 @@
             "สัมพันธวงศ์": ["โรงเรียนวัดจักรวรรดิ", "โรงเรียนวัดปทุมคงคา", "โรงเรียนวัดสัมพันธวงศ์"],
             "สวนหลวง": ["โรงเรียนคลองกลันตัน", "โรงเรียนนาคนาวาอุปถัมภ์", "โรงเรียนมัธยมนาคนาวาอุปถัมภ์", "โรงเรียนวัดใต้(ราษฎรนิมิต)", "โรงเรียนวัดทองใน", "โรงเรียนวัดปากบ่อ", "โรงเรียนสุเหร่าใหม่", "โรงเรียนหัวหมาก"],
             "หนองจอก": ["โรงเรียนคลองสอง", "โรงเรียนคารีอุปถัมภ์", "โรงเรียนนีลราษฎร์อุปถัมภ์", "โรงเรียนบ้านเจียรดับ", "โรงเรียนบ้านลำต้นกล้วย", "โรงเรียนผลลีรุ่งเรือง", "โรงเรียนลำเจดีย", "โรงเรียนลำบุหรี่พวง", "โรงเรียนลำผักชี", "โรงเรียนวัดทรัพย์สโมสร", "โรงเรียนวัดพระยาปลา", "โรงเรียนวัดราษฎร์บำรุง", "โรงเรียนวัดลำต้อยติ่ง", "โรงเรียนวัดสามง่าม", "โรงเรียนวัดสีชมพ", "โรงเรียนวัดแสนเกษม", "โรงเรียนวัดหนองจอก(ภักดีนรเศรษฐ)", "โรงเรียนวัดใหม่กระทุ่มล้ม", "โรงเรียนวัดใหม่เจริญราษฎร์", "โรงเรียนวัดอู่ตะเภา", "โรงเรียนศิริวังวิทยาคาร", "โรงเรียนสามแยกท่าไข่", "โรงเรียนสุเหร่าคลองเก้า", "โรงเรียนสุเหร่าคลองสิบ", "โรงเรียนสุเหร่าคลองสิบเอ็ด", "โรงเรียนสุเหร่านาตับ", "โรงเรียนสุเหร่าบ้านเกาะ", "โรงเรียนสุเหร่าลำแขก", "โรงเรียนสุเหร่าศาลาแดง", "โรงเรียนสุเหร่าสนามกลางลำ", "โรงเรียนสุเหร่าหะยีมินา", "โรงเรียนสุเหร่าใหม่", "โรงเรียนสุเหร่าอีรั้ว", "โรงเรียนหนองจอกพิทยานุสรณ์", "โรงเรียนหลวงแพ่ง(บำรุงรัฐกิจ)", "โรงเรียนอิสลามล้าไพร"],
-            "หนองเเขม": ["โรงเรียนมนต์จรัสสิงห์อนุสรณ์", "โรงเรียนบ้านขุนประเทศ", "โรงเรียนประชาบำรุง", "โรงเรียนวัดศรีนวลธรรมวิมล", "โรงเรียนวัดหนองแขม", "โรงเรียนวัดอุดมรังสี"],
+            "หนองแขม": ["โรงเรียนมนต์จรัสสิงห์อนุสรณ์", "โรงเรียนบ้านขุนประเทศ", "โรงเรียนประชาบำรุง", "โรงเรียนวัดศรีนวลธรรมวิมล", "โรงเรียนวัดหนองแขม", "โรงเรียนวัดอุดมรังสี"],
             "หลักสี่": ["โรงเรียนการเคหะท่าทราย", "โรงเรียนเคหะทุ่งสองห้องวิทยา 1", "โรงเรียนเคหะทุ่งสองห้องวิทยา 2", "โรงเรียนทุ่งสองห้อง(คุปตัษเฐียรอุทิศ)", "โรงเรียนบางเขน(ไว้สาลีอนุสรณ์)", "โรงเรียนวัดหลักสี่(ทองใบ ทิวารี)"],
-            "ห้วยขวาง": ["โรงเรียนประชาราษฎร์บ้าเพ็ญ", "โรงเรียนพระราม ๙ กาญจนาภิเษก", "โรงเรียนวัดใหม่ช่องลม"]
-
+            "ห้วยขวาง": ["โรงเรียนประชาราษฎร์บ้าเพ็ญ", "โรงเรียนพระราม ๙ กาญจนาภิเษก", "โรงเรียนวัดใหม่ช่องลม"],
+            "พระโขนง": ["โรงเรียนบางจาก(นาคเผื่อนอุปถัมภ์)", "โรงเรียนพูนสิน(เพชรสุขอุปถัมภ์)", "โรงเรียนวัดธรรมมงคล(หลวงพ่อวิริยังอุปถัมภ์)", "โรงเรียนวัดราษฎร์ศรัทธาธรรม"]
         };
 
 //ข้อมูลมาสเตอร์รุ่นการแข่งขันเทควันโด
         const matchRules = [
          //ประเภทชาย/หญิง รุ่นอายุไม่เกิน 8 ปี
             //ชาย
-            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 17 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 19 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 21 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 23 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 25 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 28 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 31 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักเกิน 31 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 17 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 19 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 21 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 23 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 25 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 28 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 31 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 8 ปี น้ำหนักเกิน 31 กก.' },
             //หญิง
-            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 17 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 19 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 21 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 23 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 25 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 28 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 31 กก.' },
-            { minAge: 7, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักเกิน 31 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 17 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 19 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 21 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 23 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 25 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 28 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักไม่เกิน 31 กก.' },
+            { minAge: 1, maxAge: 8, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 8 ปี น้ำหนักเกิน 31 กก.' },
         //ประเภทชาย/หญิง รุ่นอายุ 9-10 ปี
             //ชาย
             { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 19 กก.' },
             { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 21 กก.' },
             { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 23 กก.' },
             { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 25 กก.' },
-            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 28 กก.' },
-            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 31 กก.' },
             { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 34 กก.' },
-            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักเกิน 34 กก.' },
-
+            { minAge: 9, maxAge: 10, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักเกิน 34 กก.' }, 
             //หญิง
             { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 19 กก.' },
             { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 21 กก.' },
@@ -270,17 +270,48 @@
             { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักไม่เกิน 34 กก.' },
             { minAge: 9, maxAge: 10, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 9-10 ปี น้ำหนักเกิน 34 กก.' },
 
-            { minAge: 11, maxAge: 12, gender: 'M', label: 'ชาย รุ่นอายุ 11-12 ปี น้ำหนักไม่เกิน 34 กก.' },
-            { minAge: 11, maxAge: 12, gender: 'F', label: 'หญิง รุ่นอายุ 11-12 ปี น้ำหนักไม่เกิน 32 กก.' },
-
-            { minAge: 13, maxAge: 14, gender: 'M', label: 'เยาวชนชาย รุ่นอายุ 13-14 ปี น้ำหนักไม่เกิน 45 กก.' },
-            { minAge: 13, maxAge: 14, gender: 'F', label: 'เยาวชนหญิง รุ่นอายุ 13-14 ปี น้ำหนักไม่เกิน 42 กก.' },
-
-            { minAge: 15, maxAge: 17, gender: 'M', label: 'เยาวชนชาย รุ่นอายุ 15-17 ปี น้ำหนักไม่เกิน 55 กก.' },
-            { minAge: 15, maxAge: 17, gender: 'F', label: 'เยาวชนหญิง รุ่นอายุ 15-17 ปี น้ำหนักไม่เกิน 49 กก.' },
-            
-            { minAge: 18, maxAge: 99, gender: 'M', label: 'ประชาชนชาย เกิน 18 ปีขึ้นไป น้ำหนักไม่เกิน 68 กก.' },
-            { minAge: 18, maxAge: 99, gender: 'F', label: 'ประชาชนหญิง เกิน 18 ปีขึ้นไป น้ำหนักไม่เกิน 57 กก.' }
+        //ประเภทชาย/หญิง รุ่นอายุ 11-12 ปี
+            //ชาย
+            { minAge: 11, maxAge: 12, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 25 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 28 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 31 กก.' },   
+            { minAge: 11, maxAge: 12, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 34 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 38 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 42 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 46 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'M', label: 'ชาย รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักเกิน 46 กก.'},
+            //หญิง
+            { minAge: 11, maxAge: 12, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 25 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 28 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 31 กก.' },   
+            { minAge: 11, maxAge: 12, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 34 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 38 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 42 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักไม่เกิน 46 กก.' },
+            { minAge: 11, maxAge: 12, gender: 'F', label: 'หญิง รุ่นอายุไม่เกิน 11-12 ปี น้ำหนักเกิน 46 กก.' },
+        
+        //คาเด็ท ชาย/หญิง รุ่นอายุ 12-14 ปี
+            //ชาย
+            { minAge: 12, maxAge: 14, gender: 'M', label: 'ชาย รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 33 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'M', label: 'ชาย รุ่นอายุคาเด็ทไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 37 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'M', label: 'ชาย รุ่นอายุคาเด็ทไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 41 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'M', label: 'ชาย รุ่นอายุคาเด็ทไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 45 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'M', label: 'ชาย รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 49 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'M', label: 'ชาย รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 53 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'M', label: 'ชาย รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 57 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'M', label: 'ชาย รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 61 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'M', label: 'ชาย รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 65 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'M', label: 'ชาย รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักเกิน 65 กก.' },
+            //หญิง
+            { minAge: 12, maxAge: 14, gender: 'F', label: 'หญิง รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 29 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'F', label: 'หญิง รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 33 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'F', label: 'หญิง รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 37 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'F', label: 'หญิง รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 41 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'F', label: 'หญิง รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 44 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'F', label: 'หญิง รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 47 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'F', label: 'หญิง รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 51 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'F', label: 'หญิง รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักไม่เกิน 55 กก.' },
+            { minAge: 12, maxAge: 14, gender: 'F', label: 'หญิง รุ่นคาเด็ทอายุไม่เกิน 12-14 ปี น้ำหนักเกิน 55 กก.' },
         ];
 
         function calculateAge(dobValue) {
@@ -296,8 +327,6 @@
         }
 
      
-
-
 // 2. จับ Selectorและเชื่อมไอดีจาก HTML ใ
 const districtSelect = document.getElementById('districtGroup');
 const countylSelect = document.getElementById('countylSelect'); 
@@ -331,94 +360,136 @@ districtSelect.addEventListener('change', function() {
     }
 });
 
+// 3.5 ฟังก์ชันดักจับคำสั่งเปลี่ยนเขต -> แสดงรายชื่อโรงเรียน
+countylSelect.addEventListener('change', function() {
+    const selectedCounty = this.value;
+    
+    // ล้างค่าในดรอปดาวน์โรงเรียนเดิมออกก่อน
+    schoolSelect.innerHTML = '<option value="">-- เลือกโรงเรียน --</option>';
+    
+    // ตรวจสอบว่ามีข้อมูลเขตที่เลือกในฐานข้อมูล schoolData ไหม
+    if (selectedCounty && schoolData[selectedCounty]) {
+        schoolSelect.disabled = false;
         
-        function filterCompetitionRules() {
-            const age = calculateAge(dobInput.value);
-            const prefix = prefixSelect.value;
-            const compType = compTypeSelect.value;
-
-            if (!dobInput.value || !prefix || !compType) {
-                compMatchSelect.disabled = true;
-                compMatchSelect.innerHTML = '<option value="">-- ระบบจะล็อกรุ่นตามวันเกิดและคำนำหน้า --</option>';
-                return;
-            }
-
-            const detectedGender = (prefix === 'นาย') ? 'M' : 'F';
-            const eligibleMatches = matchRules.filter(item => age >= item.minAge && age <= item.maxAge && item.gender === detectedGender);
-
-            compMatchSelect.innerHTML = '<option value="">-- เลือกรุ่นรุ่นน้ำหนักที่เข้าแข่ง --</option>';
-            
-            if (eligibleMatches.length > 0) {
-                compMatchSelect.disabled = false;
-                eligibleMatches.forEach(match => {
-                    const el = document.createElement('option');
-                    const finalizedLabel = `${compType} | ${match.label}`;
-                    el.value = finalizedLabel;
-                    el.textContent = match.label;
-                    compMatchSelect.appendChild(el);
-                });
-            } else {
-                compMatchSelect.disabled = true;
-                compMatchSelect.innerHTML = `<option value="">-- ไม่พบรุ่นอายุ ${age} ปี สำหรับเพศนี้ --</option>`;
-            }
-        }
-
-        dobInput.addEventListener('change', filterCompetitionRules);
-        prefixSelect.addEventListener('change', filterCompetitionRules);
-        compTypeSelect.addEventListener('change', filterCompetitionRules);
-
-        document.getElementById('regForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const submitBtn = document.getElementById('submitBtn');
-
-            const computedAge = calculateAge(dobInput.value);
-            const finalGender = (prefixSelect.value === 'นาย') ? 'ชาย' : 'หญิง';
-
-            const submissionData = {
-                prefix: prefixSelect.value,
-                fullName: document.getElementById('fullName').value,
-                age: computedAge,
-                gender: finalGender,
-                dob: dobInput.value,
-                education: document.getElementById('education').value,
-                districtGroup: districtSelect.value,
-                school: schoolSelect.value,
-                competition: compMatchSelect.value,
-                coachPrefix: document.getElementById('coachPrefix').value,
-                coachName: document.getElementById('coachName').value,
-                coachTel: document.getElementById('coachTel').value
-            };
-
-            try {
-                submitBtn.disabled = true;
-                submitBtn.innerText = "กำลังทำการบันทึกข้อมูลกรุณารอสักครู่...";
-
-                const APPS_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
-
-                if (APPS_SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
-                    await fetch(APPS_SCRIPT_URL, {
-                        method: "POST",
-                        mode: "no-cors",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(submissionData)
-                    });
-                } else {
-                    console.log("ส่งข้อมูลสำเร็จ (โหมดจำลองพรีวิว):", submissionData);
-                }
-
-                alert('🎉 ลงทะเบียนใบสมัครนักกีฬาเทควันโดเรียบร้อยแล้ว!');
-                document.getElementById('regForm').reset();
-                schoolSelect.disabled = true;
-                compMatchSelect.disabled = true;
-
-            } catch (err) {
-                console.error("Error submitting form:", err);
-                alert('เกิดข้อผิดพลาดทางเทคนิคในการเชื่อมต่อระบบฐานข้อมูล');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerText = "ส่งข้อมูลใบสมัคร";
-            }
+        // วนลูปนำรายชื่อโรงเรียนมาแสดงใน Select
+        schoolData[selectedCounty].forEach(schoolName => {
+            const el = document.createElement('option');
+            el.value = schoolName;
+            el.textContent = schoolName;
+            schoolSelect.appendChild(el);
         });
+    } else {
+        schoolSelect.disabled = true;
+        schoolSelect.innerHTML = '<option value="">-- กรุณาเลือกเขตก่อน --</option>';
+    }
+});
+     
+
+// 4. ฟังก์ชันกรองรุ่นการแข่งขันและควบคุมปุ่มส่งข้อมูล
+function filterCompetitionRules() {
+    const age = calculateAge(dobInput.value);
+    const prefix = prefixSelect.value;
+
+    if (!dobInput.value || !prefix) {
+        compMatchSelect.disabled = true;
+        compMatchSelect.innerHTML = '<option value="">-- ระบบจะล็อกรุ่นตามวันเกิดและคำนำหน้า --</option>';
+        
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        return;
+    }
+
+    const detectedGender = (prefix === 'นาย' || prefix === 'เด็กชาย') ? 'M' : 'F';
+    const eligibleMatches = matchRules.filter(item => age >= item.minAge && age <= item.maxAge && item.gender === detectedGender);
+
+    compMatchSelect.innerHTML = '<option value="">-- เลือกรุ่นรุ่นน้ำหนักที่เข้าแข่ง --</option>';
+    
+    if (eligibleMatches.length > 0) {
+        compMatchSelect.disabled = false;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+        eligibleMatches.forEach(match => {
+            const el = document.createElement('option');
+            el.value = match.label;
+            el.textContent = match.label;
+            compMatchSelect.appendChild(el);
+        });
+    } else {
+        compMatchSelect.disabled = true;
+        compMatchSelect.innerHTML = `<option value="">-- ไม่พบรุ่นอายุ ${age} ปี สำหรับเพศนี้ --</option>`;
+        
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+    }
+}
+
+dobInput.addEventListener('change', filterCompetitionRules);
+prefixSelect.addEventListener('change', filterCompetitionRules);
+
+// 5. ระบบส่งข้อมูลฟอร์มลงทะเบียน
+document.getElementById('regForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const computedAge = calculateAge(dobInput.value) + " ปี";
+    const finalGender = (prefixSelect.value === 'นาย' || prefixSelect.value === 'เด็กชาย') ? 'ชาย' : 'หญิง';
+    const coachTel66 = coachTel.value.startsWith('0') ? "'+66 " + coachTel.value.slice(1) : coachTel.value;    
+
+    const submissionData = {
+        prefix: prefixSelect.value,
+        fullName: document.getElementById('fullName').value,
+        age: computedAge,
+        gender: finalGender,
+        dob: dobInput.value,
+        education: document.getElementById('education').value,
+        districtGroup: districtSelect.value,
+        district: countylSelect.value,
+        school: schoolSelect.value,
+        competition: compMatchSelect.value,
+        coachPrefix: document.getElementById('coachPrefix').value,
+        coachName: document.getElementById('coachName').value,
+        coachTel: coachTel66
+    };
+
+    try {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        submitBtn.innerText = "กำลังทำการบันทึกข้อมูลกรุณารอสักครู่...";
+
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxSS2CLsEbrOwNxQoPMeEoIYoaVX2Z6dMe9aIGm39MEeCRg9jAEuumNi1nzx772vF25/exec";
+
+        await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(submissionData)
+        });
+
+        alert('🎉 ลงทะเบียนใบสมัครนักกีฬาเทควันโดเรียบร้อยแล้ว!');
+        document.getElementById('regForm').reset();
+        
+        // ล็อกฟิลด์ต่าง ๆ กลับไปเป็นค่าเริ่มต้นหลังจากรีเซ็ตฟอร์มสำเร็จ
+        countylSelect.disabled = true;
+        countylSelect.innerHTML = '<option value="">-- กรุณาเลือกกลุ่มเขตก่อน --</option>';
+        schoolSelect.disabled = true;
+        schoolSelect.innerHTML = '<option value="">-- กรุณาเลือกเขตก่อน --</option>';
+        compMatchSelect.disabled = true;
+        compMatchSelect.innerHTML = '<option value="">-- ระบบจะล็อกรุ่นตามวันเกิดและคำนำหน้า --</option>';
+        
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+    } catch (err) {
+        console.error("Error submitting form:", err);
+        alert('เกิดข้อผิดพลาดทางเทคนิคในการเชื่อมต่อระบบฐานข้อมูล');
+        
+        // ถ้าส่งไม่ผ่าน ให้ปลดล็อกปุ่มให้เขากดส่งใหม่ได้อีกครั้ง
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+    } finally {
+        submitBtn.innerText = "ส่งข้อมูลใบสมัคร";
+    }
+});
     </script>
 </body>
 </html>
